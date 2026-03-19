@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lifeline — Your emergency response platform. Find nearby ambulances instantly, track live, and save lives with real-time tracking and seamless booking.">
+  <title>Lifeline | Your Lifeline in Emergencies</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ========== HEADER / NAVBAR ========== -->
+  <header id="header" class="header">
+    <div class="header__container">
+      <a href="#" class="header__logo" aria-label="Lifeline Home">
+        <img src="./assets/logo.png" alt="Lifeline Logo" class="header__logo-img">
+      </a>
+      <button class="header__hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="header__hamburger-line"></span>
+        <span class="header__hamburger-line"></span>
+        <span class="header__hamburger-line"></span>
+      </button>
+      <nav class="header__nav" id="nav">
+        <ul class="header__nav-list">
+          <li><a href="#how-it-works" class="header__nav-link">How It Works</a></li>
+          <li><a href="#about" class="header__nav-link">About Us</a></li>
+          <li><a href="#contact" class="header__nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section id="hero" class="hero">
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <span class="hero__label">EMERGENCY</span>
+      <h1 class="hero__title">Your Lifeline in<br>Emergencies</h1>
+      <div class="hero__buttons">
+        <a href="./user-signup.html" class="btn btn--user" id="login-user">
+          <span class="btn__icon">👤</span>
+          Login as User
+        </a>
+        <a href="./driver-signup.html" class="btn btn--driver" id="login-driver">
+          <span class="btn__icon">🚑</span>
+          Login as Driver
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOW IT WORKS ========== -->
+  <section id="how-it-works" class="how-it-works">
+    <div class="section__container">
+      <h2 class="section__title">How It Works</h2>
+      <div class="how-it-works__grid">
+        <article class="card" id="card-find">
+          <h3 class="card__title">Find Ambulance</h3>
+          <p class="card__text">Instantly locate nearby ambulances with one click.</p>
+        </article>
+        <article class="card" id="card-track">
+          <h3 class="card__title">Track Live</h3>
+          <p class="card__text">Track ambulance location and ETA in real-time.</p>
+        </article>
+        <article class="card" id="card-save">
+          <h3 class="card__title">Save Lives</h3>
+          <p class="card__text">Reach hospitals faster and save critical time.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT US ========== -->
+  <section id="about" class="about">
+    <div class="section__container">
+      <h2 class="section__title">About Us</h2>
+      <p class="about__text">
+        Lifeline is a smart emergency response platform designed to connect patients with nearby
+        ambulances instantly. Our goal is to reduce response time and make emergency services faster,
+        smarter, and more reliable.
+      </p>
+      <p class="about__text">
+        With real-time tracking, intelligent routing, and seamless booking, we aim to revolutionize
+        emergency healthcare accessibility.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT US ========== -->
+  <section id="contact" class="contact">
+    <div class="section__container">
+      <h2 class="section__title">Contact Us</h2>
+      <form class="contact__form" id="contact-form" novalidate>
+        <div class="form__group">
+          <input type="text" id="contact-name" class="form__input" placeholder="Your Name" required autocomplete="name">
+        </div>
+        <div class="form__group">
+          <input type="email" id="contact-email" class="form__input" placeholder="Your Email" required autocomplete="email">
+        </div>
+        <div class="form__group">
+          <textarea id="contact-message" class="form__input form__textarea" placeholder="Your Message" required rows="5"></textarea>
+        </div>
+        <button type="submit" class="btn btn--submit" id="contact-submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer__container">
+      <p class="footer__text">&copy; 2026 Lifeline. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

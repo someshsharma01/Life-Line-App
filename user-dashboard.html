@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lifeline User Dashboard — Request an ambulance, track it live, find nearby hospitals, and manage emergency contacts.">
+  <title>User Dashboard | Lifeline</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./user-dashboard.css">
+  <!-- Leaflet.js CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="ud-body">
+
+  <!-- ========== HEADER ========== -->
+  <header class="ud-header" id="ud-header">
+    <div class="ud-header__left">
+      <a href="./index.html" class="ud-header__logo" aria-label="Lifeline Home">
+        <img src="./assets/logo.png" alt="Lifeline Logo" class="ud-header__logo-img">
+      </a>
+    </div>
+    <div class="ud-header__right">
+      <button class="ud-header__icon-btn" id="notif-btn" aria-label="Notifications">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+      </button>
+      <button class="ud-header__icon-btn" id="profile-btn" aria-label="Profile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </button>
+      <button class="ud-btn ud-btn--request" id="request-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Request
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== MAP AREA ========== -->
+  <main class="ud-map-container" id="map-container">
+    <!-- Leaflet.js map renders here -->
+    <div id="user-map"></div>
+
+    <!-- Status Overlay (shown during active ride) -->
+    <div class="ud-status-overlay" id="status-overlay" style="display:none;">
+      <div class="ud-status-overlay__card">
+        <div class="ud-status-overlay__icon">🚑</div>
+        <h3 class="ud-status-overlay__title" id="overlay-title">Ambulance on the way!</h3>
+        <p class="ud-status-overlay__subtitle" id="overlay-subtitle">Driver: --</p>
+        <p class="ud-status-overlay__eta" id="overlay-eta">ETA: -- min</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== BOTTOM BAR ========== -->
+  <div class="ud-bottom-bar" id="bottom-bar">
+    <button class="ud-bottom-bar__btn" id="hospital-btn">
+      <span class="ud-bottom-bar__btn-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2e6cad" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      Nearby Hospital
+    </button>
+    <button class="ud-bottom-bar__btn" id="contacts-btn">
+      <span class="ud-bottom-bar__btn-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </span>
+      Emergency Contact
+    </button>
+    <div class="ud-bottom-bar__eta" id="bottom-eta">
+      <span class="ud-bottom-bar__btn-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2e6cad" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </span>
+      <span id="eta-display">ETA: -- min</span>
+    </div>
+  </div>
+
+  <!-- ========== REQUEST MODAL ========== -->
+  <div class="ud-modal-overlay" id="request-modal" style="display:none;">
+    <div class="ud-modal ud-modal--request">
+      <div class="ud-modal__header">
+        <h3 class="ud-modal__title">🚨 Request Ambulance</h3>
+        <button class="ud-modal__close" id="request-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="ud-modal__body">
+        <div class="ud-form-group">
+          <label class="ud-form-label">Pickup Address</label>
+          <input type="text" class="ud-form-input" id="pickup-address" placeholder="Enter your location" value="123 Main Street, City Center">
+        </div>
+        <div class="ud-form-group">
+          <label class="ud-form-label">Patient Gender</label>
+          <select class="ud-form-input" id="patient-gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="ud-form-group">
+          <label class="ud-form-label">Patient Age</label>
+          <input type="number" class="ud-form-input" id="patient-age" placeholder="Age" value="45">
+        </div>
+        <div class="ud-form-group">
+          <label class="ud-form-label">Emergency Type</label>
+          <input type="text" class="ud-form-input" id="patient-emergency" placeholder="e.g. Chest Pain, Accident" value="Chest Pain">
+        </div>
+        <button class="ud-btn ud-btn--submit-request" id="submit-request-btn">
+          🚑 Send Request
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== HOSPITALS MODAL ========== -->
+  <div class="ud-modal-overlay" id="hospital-modal" style="display:none;">
+    <div class="ud-modal ud-modal--hospitals">
+      <div class="ud-modal__header">
+        <h3 class="ud-modal__title">🏥 Nearby Hospitals</h3>
+        <button class="ud-modal__close" id="hospital-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="ud-modal__body">
+        <ul class="ud-hospital-list" id="hospital-list">
+          <!-- Populated by JS -->
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== EMERGENCY CONTACTS MODAL ========== -->
+  <div class="ud-modal-overlay" id="contacts-modal" style="display:none;">
+    <div class="ud-modal ud-modal--contacts">
+      <div class="ud-modal__header">
+        <h3 class="ud-modal__title">📞 Emergency Contacts</h3>
+        <button class="ud-modal__close" id="contacts-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="ud-modal__body">
+        <div class="ud-contacts-list" id="contacts-list">
+          <!-- Populated by JS -->
+        </div>
+        <div class="ud-contacts-add">
+          <h4 class="ud-contacts-add__title">Add New Contact</h4>
+          <div class="ud-form-group">
+            <input type="text" class="ud-form-input" id="contact-name" placeholder="Name">
+          </div>
+          <div class="ud-form-group">
+            <input type="tel" class="ud-form-input" id="contact-phone" placeholder="Phone Number">
+          </div>
+          <div class="ud-form-group">
+            <input type="text" class="ud-form-input" id="contact-relation" placeholder="Relation (optional)">
+          </div>
+          <button class="ud-btn ud-btn--add-contact" id="add-contact-btn">+ Add Contact</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet.js -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./user-dashboard.js"></script>
+</body>
+</html>

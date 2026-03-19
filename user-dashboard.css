@@ -1,0 +1,618 @@
+/* ===================================================
+   LIFELINE — User Dashboard Styles
+   Full-viewport Leaflet map, glassmorphism bottom bar, modals
+   =================================================== */
+
+/* ---------- Body ---------- */
+.ud-body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100vh;
+  font-family: var(--font-family);
+}
+
+/* ==============================
+   HEADER
+   ============================== */
+.ud-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 64px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.ud-header > * {
+  pointer-events: auto;
+}
+
+.ud-header__left {
+  display: flex;
+  align-items: center;
+}
+
+.ud-header__logo-img {
+  height: 44px;
+  width: auto;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.15));
+}
+
+.ud-header__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ud-header__icon-btn {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(0,0,0,0.08);
+  border-radius: 10px;
+  padding: 8px;
+  cursor: pointer;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.ud-header__icon-btn:hover {
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+/* Request Button */
+.ud-btn--request {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: #c0392b;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(192, 57, 43, 0.35);
+  transition: all 0.2s ease;
+}
+
+.ud-btn--request:hover {
+  background: #a93226;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(192, 57, 43, 0.45);
+}
+
+/* ==============================
+   LEAFLET MAP CONTAINER
+   ============================== */
+.ud-map-container {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+#user-map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* ── Custom Leaflet Markers ── */
+
+/* User location pulsing dot */
+.user-location-marker {
+  width: 20px;
+  height: 20px;
+  position: relative;
+}
+
+.user-location-marker__dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #2e6cad;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 10px rgba(46, 108, 173, 0.4);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.user-location-marker__pulse {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(46, 108, 173, 0.15);
+  border: 2px solid rgba(46, 108, 173, 0.25);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: ud-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes ud-pulse {
+  0%   { transform: translate(-50%, -50%) scale(0.5); opacity: 0.8; }
+  50%  { transform: translate(-50%, -50%) scale(1.2); opacity: 0.2; }
+  100% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.8; }
+}
+
+/* Ambulance marker (rotates with heading) */
+.ambulance-marker {
+  background: none !important;
+  border: none !important;
+}
+
+.ambulance-marker__inner {
+  font-size: 2rem;
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,0.3));
+  transition: transform 0.3s ease;
+  transform-origin: center center;
+  line-height: 1;
+}
+
+/* Hospital marker */
+.hospital-map-marker {
+  background: none !important;
+  border: none !important;
+}
+
+.hospital-map-marker__icon {
+  width: 28px;
+  height: 28px;
+  background: #fff;
+  border: 2.5px solid #c0392b;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #c0392b;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* ── Status Overlay ── */
+.ud-status-overlay {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 150;
+  animation: fadeSlideIn 0.5s ease;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.ud-status-overlay__card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 20px 32px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  text-align: center;
+  border: 1.5px solid rgba(46, 108, 173, 0.15);
+}
+
+.ud-status-overlay__icon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.ud-status-overlay__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+.ud-status-overlay__subtitle {
+  font-size: 0.88rem;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.ud-status-overlay__eta {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2e6cad;
+}
+
+/* ==============================
+   BOTTOM BAR
+   ============================== */
+.ud-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.08);
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+.ud-bottom-bar__btn,
+.ud-bottom-bar__eta {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 16px;
+  background: none;
+  border: none;
+  border-right: 1px solid rgba(0,0,0,0.06);
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ud-bottom-bar__btn:last-child,
+.ud-bottom-bar__eta {
+  border-right: none;
+}
+
+.ud-bottom-bar__btn:hover {
+  background: rgba(46, 108, 173, 0.06);
+}
+
+.ud-bottom-bar__btn:nth-child(1) {
+  color: #2e6cad;
+}
+
+.ud-bottom-bar__btn:nth-child(2) {
+  color: #27ae60;
+}
+
+.ud-bottom-bar__eta {
+  color: #2e6cad;
+  cursor: default;
+  font-weight: 700;
+}
+
+.ud-bottom-bar__btn-icon {
+  display: flex;
+  align-items: center;
+}
+
+/* ==============================
+   MODALS
+   ============================== */
+.ud-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ud-modal {
+  background: #fff;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+  animation: modalSlide 0.3s ease;
+}
+
+@keyframes modalSlide {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ud-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.ud-modal__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.ud-modal__close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #999;
+  padding: 4px;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.ud-modal__close:hover {
+  color: #333;
+}
+
+.ud-modal__body {
+  padding: 24px;
+}
+
+/* ── Form elements ── */
+.ud-form-group {
+  margin-bottom: 14px;
+}
+
+.ud-form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.ud-form-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 8px;
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  color: var(--color-text);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.ud-form-input:focus {
+  border-color: #2e6cad;
+  box-shadow: 0 0 0 3px rgba(46, 108, 173, 0.1);
+}
+
+/* Submit Request Button */
+.ud-btn--submit-request {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  background: linear-gradient(135deg, #c0392b, #96281b);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-family);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(192, 57, 43, 0.3);
+}
+
+.ud-btn--submit-request:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(192, 57, 43, 0.4);
+}
+
+/* Add Contact Button */
+.ud-btn--add-contact {
+  width: 100%;
+  padding: 12px;
+  background: #2e6cad;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-family);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ud-btn--add-contact:hover {
+  background: #245a94;
+  transform: translateY(-1px);
+}
+
+/* ── Hospital List ── */
+.ud-hospital-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ud-hospital-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 8px;
+  border-bottom: 1px solid #f0f3f6;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  border-radius: 8px;
+}
+
+.ud-hospital-item:hover {
+  background: #f8fafc;
+}
+
+.ud-hospital-item:last-child {
+  border-bottom: none;
+}
+
+.ud-hospital-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ud-hospital-item__name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.ud-hospital-item__address {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.ud-hospital-item__distance {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2e6cad;
+  white-space: nowrap;
+}
+
+.ud-hospital-item__select-btn {
+  padding: 6px 16px;
+  background: #27ae60;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-family);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ud-hospital-item__select-btn:hover {
+  background: #219a52;
+}
+
+/* ── Contacts List ── */
+.ud-contacts-list {
+  margin-bottom: 20px;
+}
+
+.ud-contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f3f6;
+}
+
+.ud-contact-item:last-child {
+  border-bottom: none;
+}
+
+.ud-contact-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ud-contact-item__name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.ud-contact-item__phone {
+  font-size: 0.82rem;
+  color: #888;
+}
+
+.ud-contact-item__relation {
+  font-size: 0.75rem;
+  color: #aaa;
+}
+
+.ud-contact-item__delete {
+  background: none;
+  border: 1.5px solid #c0392b;
+  color: #c0392b;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-family: var(--font-family);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ud-contact-item__delete:hover {
+  background: #c0392b;
+  color: #fff;
+}
+
+.ud-contacts-add {
+  border-top: 2px solid #eef2f6;
+  padding-top: 16px;
+}
+
+.ud-contacts-add__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--color-text);
+}
+
+.ud-contacts-empty {
+  text-align: center;
+  padding: 20px 0;
+  color: #999;
+  font-size: 0.88rem;
+}
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+@media (max-width: 600px) {
+  .ud-header {
+    padding: 0 12px;
+    height: 56px;
+  }
+
+  .ud-header__logo-img {
+    height: 36px;
+  }
+
+  .ud-btn--request {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+
+  .ud-bottom-bar__btn,
+  .ud-bottom-bar__eta {
+    padding: 14px 8px;
+    font-size: 0.78rem;
+    gap: 6px;
+  }
+
+  .ud-modal {
+    max-width: 100%;
+    border-radius: 14px;
+  }
+}
